@@ -1,0 +1,9 @@
+[build]
+  # Publish the already-built static files from the `public` folder
+  publish = "public"
+
+[dev]
+  # Helpful defaults for `netlify dev` if you use the Netlify CLI locally
+  command = "node server.js"
+  port = 3000
+  publish = "public"

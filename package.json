@@ -1,0 +1,14 @@
+{
+  "name": "openap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo UPI payment buttons (PhonePe, PayTM, Google Pay)",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo \"No build step - static files are in /public\""
+  },
+  "engines": {
+    "node": ">=12"
+  }
+}
