@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payment Buttons</title>
+    <style>
+      body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:#f7fafc; color:#111827; display:flex; align-items:center; justify-content:center; height:100vh; margin:0 }
+      .card { background:white; padding:24px; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,0.08); width:360px; max-width:90% }
+      h1{font-size:18px;margin:0 0 12px}
+      p{margin:0 0 18px;color:#6b7280}
+      .buttons { display:flex; flex-direction:column; gap:12px }
+      button.pay { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:8px; border:1px solid #e5e7eb; background:#fff; cursor:pointer; font-weight:600 }
+      .logo { width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px }
+      .phonepe { background:linear-gradient(135deg,#00a7e1,#0066cc); color:white }
+      .paytm { background:#0033cc; color:white }
+      .gpay { background:white; border:1px solid #e5e7eb }
+      .muted { color:#6b7280; font-size:13px; margin-top:12px }
+      a.small { color:#2563eb; text-decoration:none }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Pay with UPI</h1>
+      <p>Select an app below — on mobile the installed app should open. On desktop the browser will show a prompt or nothing depending on your OS.</p>
+
+      <div class="buttons">
+        <button class="pay" id="phonepeBtn" onclick="openPayment('phonepe')">
+          <span class="logo phonepe" aria-hidden>PP</span>
+          PhonePe
+        </button>
+
+        <button class="pay" id="paytmBtn" onclick="openPayment('paytm')">
+          <span class="logo paytm" aria-hidden>PT</span>
+          PayTM
+        </button>
+
+        <button class="pay" id="gpayBtn" onclick="openPayment('gpay')">
+          <span class="logo gpay" aria-hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L21 7v10l-9 4-9-4V7l9-4z" fill="#4285F4"/>
+            </svg>
+          </span>
+          Google Pay
+        </button>
+      </div>
+
+  <div class="muted">Payee UPI ID: <strong>8987108642@ikwik</strong>. Amount is <strong>₹5</strong>.</div>
+  <div class="muted" style="margin-top:8px">If nothing happens, copy this UPI link and use it in a UPI app: <a class="small" href="#" id="upiLink">upi://pay?pa=8987108642@ikwik&am=5&cu=INR</a></div>
+    </div>
+
+    <script>
+      // Use the provided UPI ID and amount 5 INR as the primary value.
+      // Note: In production you should server-generate and sign any sensitive params.
+      const upiBase = 'upi://pay?pa=8987108642@ikwik&am=5&cu=INR';
+
+      // App-specific URI attempts (best-effort; behavior depends on the platform and app)
+      const appUris = {
+        phonepe: [
+          'phonepe://pay?pa=8987108642@ikwik&am=5&cu=INR',
+          upiBase
+        ],
+        paytm: [
+          'paytmmp://pay?pa=8987108642@ikwik&am=5&cu=INR',
+          upiBase
+        ],
+        gpay: [
+          'tez://upi/pay?pa=8987108642@ikwik&am=5&cu=INR',
+          upiBase
+        ]
+      };
+
+      function openPayment(app) {
+        const list = appUris[app] || [upiBase];
+        // Try first URI then fall back to upi://
+        tryOpen(list, 0);
+      }
+
+      function tryOpen(list, i) {
+        if (i >= list.length) return;
+        const url = list[i];
+        // On browsers, setting location will attempt to open the handler on mobile.
+        // Use a short timeout then fall back to the next option.
+        const start = Date.now();
+        window.location = url;
+        setTimeout(() => {
+          // If still on page, attempt fallback
+          if (Date.now() - start < 1200) {
+            tryOpen(list, i + 1);
+          }
+        }, 900);
+      }
+
+  // Set visible link href (fallback for desktop or manual copy)
+  document.getElementById('upiLink').href = upiBase;
+  document.getElementById('upiLink').textContent = upiBase;
+    </script>
+  </body>
+</html>
