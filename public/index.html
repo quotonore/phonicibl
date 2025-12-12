@@ -45,27 +45,27 @@
         </button>
       </div>
 
-  <div class="muted">Payee UPI ID: <strong>8987108642@ikwik</strong>. Amount is <strong>₹5</strong>.</div>
-  <div class="muted" style="margin-top:8px">If nothing happens, copy this UPI link and use it in a UPI app: <a class="small" href="#" id="upiLink">upi://pay?pa=8987108642@ikwik&am=5&cu=INR</a></div>
+  <div class="muted">Payee: <strong>Piyush Kumar</strong> — UPI ID: <strong>9241968812@ybl</strong>. Amount is <strong>₹5</strong>.</div>
+  <div class="muted" style="margin-top:8px">If nothing happens, copy this UPI link and use it in a UPI app: <a class="small" href="#" id="upiLink">upi://pay?pa=9241968812@ybl&pn=Piyush%20Kumar&am=5&cu=INR</a></div>
     </div>
 
     <script>
       // Use the provided UPI ID and amount 5 INR as the primary value.
       // Note: In production you should server-generate and sign any sensitive params.
-      const upiBase = 'upi://pay?pa=8987108642@ikwik&am=5&cu=INR';
+  const upiBase = 'upi://pay?pa=9241968812@ybl&pn=Piyush%20Kumar&am=5&cu=INR';
 
       // App-specific URI attempts (best-effort; behavior depends on the platform and app)
       const appUris = {
         phonepe: [
-          'phonepe://pay?pa=8987108642@ikwik&am=5&cu=INR',
+          'phonepe://pay?pa=9241968812@ybl&pn=Piyush%20Kumar&am=5&cu=INR',
           upiBase
         ],
         paytm: [
-          'paytmmp://pay?pa=8987108642@ikwik&am=5&cu=INR',
+          'paytmmp://pay?pa=9241968812@ybl&pn=Piyush%20Kumar&am=5&cu=INR',
           upiBase
         ],
         gpay: [
-          'tez://upi/pay?pa=8987108642@ikwik&am=5&cu=INR',
+          'tez://upi/pay?pa=9241968812@ybl&pn=Piyush%20Kumar&am=5&cu=INR',
           upiBase
         ]
       };
